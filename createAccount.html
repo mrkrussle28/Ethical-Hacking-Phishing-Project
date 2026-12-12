@@ -6,6 +6,7 @@
   <title>SCP Foundation</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
+    /* Base Reset & Page Background */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -13,21 +14,24 @@
     }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      background-color: #f8f9f1;
-      color: #333333;
+      height: 100%;
+    }
+
+    body {
       font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      background-color: #f8f9f1; /* Warm off-white background */
+      color: #333333;
       font-size: 15px;
       line-height: 1.4;
+      display: flex;
+      flex-direction: column;
     }
 
     input, button, select {
       font-family: inherit;
     }
 
-    /* Top Dark Header Bar */
+    /* Top Dark Header Bar (Exact match to sign-in.html) */
     .navbar {
       background-color: #222222;
       color: #ffffff;
@@ -46,7 +50,6 @@
       font-weight: 400;
       letter-spacing: -0.5px;
       color: #eeeeee;
-      text-decoration: none;
     }
 
     .brand-logo .badge {
@@ -67,7 +70,7 @@
       color: #eeeeee;
     }
 
-    /* Stretched Container to match goal image */
+    /* Stretched Container */
     .main-container {
       width: 100%;
       max-width: 590px;
@@ -277,7 +280,7 @@
 </head>
 <body>
 
-  <!-- Top Header -->
+  <!-- Top Header (Exact match to sign-in.html) -->
   <header class="navbar">
     <div class="brand-logo">
       <span>wiki</span>
