@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SCP Foundation</title>
+    <!-- Load Open Sans for the authentic Wikidot "wiki" logo typeface -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Base Reset & Page Background */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+        background-color: #f8f9f1; /* Warm off-white background */
+        color: #333333;
+        font-size: 15px;
+        line-height: 1.4;
+        display: flex;
+        flex-direction: column;
+      }
+
+      input,
+      button,
+      select {
+        font-family: inherit;
+      }
+
+      /* Top Dark Header Bar (Exact match to sign-in.html) */
+      .navbar {
+        background-color: #222222;
+        color: #ffffff;
+        padding: 5px 12%;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .brand-logo {
+        display: flex;
+        align-items: center;
+        font-family: "Open Sans", "Segoe UI", "Helvetica Neue", sans-serif;
+        font-size: 33px;
+        line-height: 0.9;
+        font-weight: 400;
+        letter-spacing: 0.2px;
+        color: #f2f2f2;
+      }
+
+      .brand-logo .badge {
+        background-color: #ea2116;
+        border-radius: 5px;
+        margin-left: 5px;
+        padding: 8px 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .brand-tagline {
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic;
+        font-size: 18.5px;
+        line-height: 1;
+        color: #eeeeee;
+      }
+
+      /* Stretched Container */
+      .main-container {
+        width: 100%;
+        max-width: 590px;
+        margin: 26px auto 16px auto;
+        padding: 0 15px;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 27px;
+        font-weight: 400;
+        color: #2c2c2c;
+        margin-bottom: 25px;
+      }
+
+      .signin-prompt {
+        font-size: 15px;
+        color: #333333;
+        margin-bottom: 6px;
+      }
+
+      .btn {
+        display: inline-block;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 6px 12px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+      }
+
+      .btn-blue {
+        background-color: #4f81bd;
+        border-color: #4371a8;
+        color: #ffffff;
+      }
+
+      .btn-blue:hover {
+        background-color: #426fa6;
+      }
+
+      .btn-red {
+        background-color: #cc4b44;
+        border-color: #b53f38;
+        color: #ffffff;
+        padding: 7px 18px;
+        font-size: 14.5px;
+      }
+
+      .btn-red:hover {
+        background-color: #b83e37;
+      }
+
+      .signup-form {
+        margin-top: 22px;
+        text-align: left;
+      }
+
+      .input-group {
+        display: flex;
+        width: 100%;
+        margin-bottom: 14px;
+        height: 43px;
+      }
+
+      .input-addon {
+        background-color: #eeeeee;
+        border: 1px solid #cccccc;
+        border-right: none;
+        border-radius: 4px 0 0 4px;
+        width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #222222;
+        font-size: 15px;
+      }
+
+      .form-control {
+        flex: 1;
+        border: 1px solid #cccccc;
+        border-radius: 0 4px 4px 0;
+        padding: 8px 14px;
+        font-size: 16px;
+        color: #333333;
+        background-color: #ffffff;
+        outline: none;
+      }
+
+      .form-control::placeholder {
+        color: #999999;
+      }
+
+      .form-control:focus {
+        border-color: #66afe9;
+        box-shadow:
+          inset 0 1px 1px rgba(0, 0, 0, 0.075),
+          0 0 6px rgba(102, 175, 233, 0.4);
+      }
+
+      .helper-text {
+        text-align: center;
+        font-size: 11.5px;
+        color: #666666;
+        margin-top: -8px;
+        margin-bottom: 14px;
+      }
+
+      .form-label {
+        display: block;
+        font-weight: 700;
+        font-size: 13.5px;
+        color: #333333;
+        margin-bottom: 6px;
+      }
+
+      .select-control {
+        width: 100%;
+        height: 43px;
+        border: 1px solid #cccccc;
+        border-radius: 4px;
+        padding: 8px 14px;
+        font-size: 16px;
+        color: #333333;
+        background-color: #ffffff;
+        margin-bottom: 14px;
+        outline: none;
+      }
+
+      .captcha-group {
+        display: flex;
+        width: 100%;
+        height: 36px;
+        margin-bottom: 16px;
+      }
+
+      .captcha-box {
+        background-color: #f3f3f3;
+        border: 1px solid #cccccc;
+        border-right: none;
+        border-radius: 4px 0 0 4px;
+        padding: 0 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: Georgia, serif;
+        font-weight: bold;
+        font-size: 18px;
+        color: #000000;
+        letter-spacing: 1px;
+        white-space: nowrap;
+      }
+
+      .captcha-input {
+        flex: 1;
+        border: 1px solid #cccccc;
+        padding: 6px 12px;
+        font-size: 13.5px;
+        color: #333333;
+        outline: none;
+        min-width: 0;
+      }
+
+      .captcha-input::placeholder {
+        color: #999999;
+      }
+
+      .btn-reload {
+        background-color: #4f81bd;
+        border: 1px solid #4371a8;
+        border-left: none;
+        border-radius: 0 4px 4px 0;
+        color: #ffffff;
+        padding: 0 14px;
+        font-size: 13.5px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .btn-reload:hover {
+        background-color: #426fa6;
+      }
+
+      .submit-section {
+        text-align: center;
+      }
+
+      .terms-text {
+        margin-top: 12px;
+        font-size: 12px;
+        color: #444444;
+        line-height: 1.5;
+      }
+
+      .terms-text a {
+        color: #428bca;
+        text-decoration: none;
+      }
+
+      .terms-text a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Header (Exact match to sign-in.html) -->
+    <header class="navbar">
+      <div class="brand-logo">
+        <span>wiki</span>
+        <span class="badge" aria-label="dot">
+          <!-- Dotted "dot" SVG Matrix -->
+          <svg
+            width="48"
+            height="24"
+            viewBox="0 0 15 7"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Letter 'd' -->
+            <circle cx="3.5" cy="0.5" r="0.45" fill="#fff" />
+            <circle cx="3.5" cy="1.5" r="0.45" fill="#fff" />
+            <circle cx="1.5" cy="2.5" r="0.45" fill="#fff" />
+            <circle cx="2.5" cy="2.5" r="0.45" fill="#fff" />
+            <circle cx="3.5" cy="2.5" r="0.45" fill="#fff" />
+            <circle cx="0.5" cy="3.5" r="0.45" fill="#fff" />
+            <circle cx="3.5" cy="3.5" r="0.45" fill="#fff" />
+            <circle cx="0.5" cy="4.5" r="0.45" fill="#fff" />
+            <circle cx="3.5" cy="4.5" r="0.45" fill="#fff" />
+            <circle cx="0.5" cy="5.5" r="0.45" fill="#fff" />
+            <circle cx="3.5" cy="5.5" r="0.45" fill="#fff" />
+            <circle cx="1.5" cy="6.5" r="0.45" fill="#fff" />
+            <circle cx="2.5" cy="6.5" r="0.45" fill="#fff" />
+            <circle cx="3.5" cy="6.5" r="0.45" fill="#fff" />
+
+            <!-- Letter 'o' -->
+            <circle cx="6.5" cy="2.5" r="0.45" fill="#fff" />
+            <circle cx="7.5" cy="2.5" r="0.45" fill="#fff" />
+            <circle cx="5.5" cy="3.5" r="0.45" fill="#fff" />
+            <circle cx="8.5" cy="3.5" r="0.45" fill="#fff" />
+            <circle cx="5.5" cy="4.5" r="0.45" fill="#fff" />
+            <circle cx="8.5" cy="4.5" r="0.45" fill="#fff" />
+            <circle cx="5.5" cy="5.5" r="0.45" fill="#fff" />
+            <circle cx="8.5" cy="5.5" r="0.45" fill="#fff" />
+            <circle cx="6.5" cy="6.5" r="0.45" fill="#fff" />
+            <circle cx="7.5" cy="6.5" r="0.45" fill="#fff" />
+
+            <!-- Letter 't' -->
+            <circle cx="11.5" cy="0.5" r="0.45" fill="#fff" />
+            <circle cx="11.5" cy="1.5" r="0.45" fill="#fff" />
+            <circle cx="10.5" cy="2.5" r="0.45" fill="#fff" />
+            <circle cx="11.5" cy="2.5" r="0.45" fill="#fff" />
+            <circle cx="12.5" cy="2.5" r="0.45" fill="#fff" />
+            <circle cx="13.5" cy="2.5" r="0.45" fill="#fff" />
+            <circle cx="11.5" cy="3.5" r="0.45" fill="#fff" />
+            <circle cx="11.5" cy="4.5" r="0.45" fill="#fff" />
+            <circle cx="11.5" cy="5.5" r="0.45" fill="#fff" />
+            <circle cx="12.5" cy="6.5" r="0.45" fill="#fff" />
+            <circle cx="13.5" cy="6.5" r="0.45" fill="#fff" />
+          </svg>
+        </span>
+      </div>
+      <span class="brand-tagline"
+        >SCP Foundation &mdash; Secure, Contain, Protect</span
+      >
+    </header>
+
+    <main class="main-container">
+      <h1>Create a new account</h1>
+
+      <p class="signin-prompt">Already have a Wikidot account?</p>
+      <a href="sign-in.html" class="btn btn-blue">Sign in</a>
+
+      <form
+        class="signup-form"
+        id="signup-form"
+        action="../backend/signup.php"
+        method="POST"
+        novalidate
+      >
+        <div
+          id="form-error"
+          style="
+            color: #cc4b44;
+            font-size: 13px;
+            margin-bottom: 12px;
+            font-weight: bold;
+          "
+        ></div>
+
+        <div class="input-group">
+          <span class="input-addon"><i class="fa-solid fa-user"></i></span>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="your name or alias"
+            name="display_name"
+            id="display_name"
+            minlength="3"
+            maxlength="30"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <span class="input-addon"
+            ><i class="fa-regular fa-envelope"></i
+          ></span>
+          <input
+            type="email"
+            class="form-control"
+            placeholder="your email address"
+            name="email"
+            id="email"
+            required
+          />
+        </div>
+        <p class="helper-text">
+          Use your real email &mdash; people will never see this.
+        </p>
+
+        <label for="language" class="form-label">Preferred language:</label>
+        <select id="language" class="select-control" name="preferred_language">
+          <option value="en" selected>English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="pl">Polski</option>
+          <option value="ru">Русский</option>
+        </select>
+
+        <div class="input-group">
+          <span class="input-addon"><i class="fa-solid fa-key"></i></span>
+          <input
+            type="password"
+            class="form-control"
+            placeholder="choose your new password"
+            name="password"
+            id="password"
+            minlength="8"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <span class="input-addon"><i class="fa-solid fa-key"></i></span>
+          <input
+            type="password"
+            class="form-control"
+            placeholder="re-enter the same password"
+            name="confirm_password"
+            id="confirm_password"
+            required
+          />
+        </div>
+
+        <label for="captcha" class="form-label"
+          >Please re-solve the equation:</label
+        >
+        <div class="captcha-group">
+          <div class="captcha-box" id="equation-display">20 + 23 =</div>
+          <input
+            type="text"
+            id="captcha"
+            class="captcha-input"
+            placeholder="solve the equation"
+            required
+          />
+          <button
+            type="button"
+            class="btn-reload"
+            onclick="generateNewEquation()"
+          >
+            <i class="fa-solid fa-rotate-right"></i> Reload
+          </button>
+        </div>
+
+        <div class="submit-section">
+          <button type="submit" class="btn btn-red">Sign up</button>
+          <p class="terms-text">
+            By creating an account you accept our<br />
+            <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+          </p>
+        </div>
+      </form>
+    </main>
+
+    <script src="script/script.js"></script>
+  </body>
+</html>
