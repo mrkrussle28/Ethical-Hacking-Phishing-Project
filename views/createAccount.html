@@ -361,7 +361,23 @@
       <p class="signin-prompt">Already have a Wikidot account?</p>
       <a href="sign-in.html" class="btn btn-blue">Sign in</a>
 
-      <form class="signup-form" action="backend/signup.php" method="POST">
+      <form
+        class="signup-form"
+        id="signup-form"
+        action="../backend/signup.php"
+        method="POST"
+        novalidate
+      >
+        <div
+          id="form-error"
+          style="
+            color: #cc4b44;
+            font-size: 13px;
+            margin-bottom: 12px;
+            font-weight: bold;
+          "
+        ></div>
+
         <div class="input-group">
           <span class="input-addon"><i class="fa-solid fa-user"></i></span>
           <input
@@ -369,6 +385,9 @@
             class="form-control"
             placeholder="your name or alias"
             name="display_name"
+            id="display_name"
+            minlength="3"
+            maxlength="30"
             required
           />
         </div>
@@ -381,6 +400,8 @@
             type="email"
             class="form-control"
             placeholder="your email address"
+            name="email"
+            id="email"
             required
           />
         </div>
@@ -405,6 +426,8 @@
             class="form-control"
             placeholder="choose your new password"
             name="password"
+            id="password"
+            minlength="8"
             required
           />
         </div>
@@ -416,6 +439,7 @@
             class="form-control"
             placeholder="re-enter the same password"
             name="confirm_password"
+            id="confirm_password"
             required
           />
         </div>
@@ -451,6 +475,6 @@
       </form>
     </main>
 
-    <script src="script.js"></script>
+    <script src="script/script.js"></script>
   </body>
 </html>
